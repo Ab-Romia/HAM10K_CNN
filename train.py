@@ -1,4 +1,5 @@
 import copy
+import torch
 
 
 def train_model(model, train_loader_class, val_loader_class,

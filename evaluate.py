@@ -79,7 +79,12 @@ def evaluate_segmentation_model(model, val_loader_seg, threshold=0.5, max_visual
                 target = masks[i]
 
                 dice = dice_coefficient(pred, target)
-                iou = jaccard_score(target.view(-1).cpu().numpy(), pred.view(-1).cpu().numpy(), zero_division=0)
+
+                # Convert to binary integers for jaccard_score
+                y_true = target.view(-1).cpu().numpy().astype(int)
+                y_pred = pred.view(-1).cpu().numpy().astype(int)
+                iou = jaccard_score(y_true, y_pred, zero_division=0)
+
                 acc = (pred == target).float().mean().item()
 
                 dice_scores.append(dice.item())
